@@ -12,7 +12,7 @@ import requests
 # CONFIGURATION
 # ==============================================================================
 BASE_URL = "https://ai-interview.azzurrohotels.com/api/hotel/v1"
-API_KEY = os.getenv("HOTEL_API_KEY", "hotel_pTNPmLI5shcuutim4TSghsZZ")
+API_KEY = os.getenv("HOTEL_API_KEY", "****************")
 
 # Optional LLM support for unusual comments & mid-day notices
 LLM_API_KEY = os.getenv("OPENROUTER_API_KEY") or os.getenv("OPENAI_API_KEY", "")
