@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Hotel Operations Controller</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 28px 16px; }
+    .wrap { max-width: 880px; margin: 0 auto; display: grid; gap: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 22px; }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    .sub { color: #94a3b8; margin: 0; }
+    textarea, select, input { width: 100%; box-sizing: border-box; background: #0f172a; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 10px; margin-top: 8px; }
+    button { margin-top: 12px; background: #0ea5e9; color: #0f172a; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+    pre { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🏨 Autonomous Hotel Operations Controller</h1>
+      <p class="sub">Interactive preview of <code>hotel_agent.py</code> constraint parsing and multilingual guest triage.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.15rem">1. Booking Constraint Parser</h2>
+      <label>Booked Room Type
+        <select id="rt"><option value="single">single</option><option value="double">double</option><option value="family">family</option></select>
+      </label>
+      <label>Booking Comment
+        <textarea id="comment" rows="3">Need wheelchair step-free access on ground floor, quiet room away from elevator, travelling with John.</textarea>
+      </label>
+      <button onclick="parseBooking()">Parse Constraints</button>
+      <pre id="cOut" style="display:none"></pre>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px;font-size:1.15rem">2. Multilingual Guest Message Triage</h2>
+      <textarea id="msg" rows="3">The shower is leaking and there is water pouring near the outlet, please help!</textarea>
+      <button onclick="triageMsg()">Run Triage</button>
+      <pre id="mOut" style="display:none"></pre>
+    </div>
+  </div>
+  <script>
+    async function parseBooking() {
+      const res = await fetch('/api/constraints', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ room_type: document.getElementById('rt').value, comment: document.getElementById('comment').value })
+      });
+      const out = document.getElementById('cOut');
+      out.style.display = 'block';
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+    async function triageMsg() {
+      const res = await fetch('/api/triage', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ message: document.getElementById('msg').value })
+      });
+      const out = document.getElementById('mOut');
+      out.style.display = 'block';
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>
